@@ -1,0 +1,20 @@
+{
+	frankenphp
+	admin off
+	auto_https off
+	log {
+		output stderr
+		level WARN
+	}
+}
+
+# Render sends traffic to $PORT over plain HTTP; TLS ends at Render's proxy.
+:{$PORT:8080} {
+	root * /app/public
+	encode zstd br gzip
+
+	@assets path /build/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	php_server
+}
