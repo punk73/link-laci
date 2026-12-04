@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\ProductApiController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\LinkBatchController;
 use App\Http\Controllers\MaintenanceController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProductController;
@@ -17,7 +18,8 @@ Route::post('/internal/maintenance', MaintenanceController::class)->middleware('
 
 Route::middleware('auth')->group(function () {
     Route::get('/', [ProductController::class, 'index'])->name('home');
-    Route::get('/tambah', [ProductController::class, 'create'])->name('products.create');
+    Route::get('/tambah', [LinkBatchController::class, 'create'])->name('links.create');
+    Route::post('/tambah', [LinkBatchController::class, 'store'])->middleware('throttle:30,1')->name('links.store');
     Route::post('/produk', [ProductController::class, 'store'])->name('products.store');
     Route::get('/produk/{product}', [ProductController::class, 'show'])->name('products.show');
     Route::put('/produk/{product}', [ProductController::class, 'update'])->name('products.update');
@@ -32,6 +34,7 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('api')->group(function () {
         Route::get('/products', [ProductApiController::class, 'index']);
+        Route::post('/links/preview', [LinkBatchController::class, 'preview'])->middleware('throttle:60,1');
         Route::post('/products/copied', [ProductApiController::class, 'copiedMany']);
         Route::post('/products/{product}/copied', [ProductApiController::class, 'copied']);
         Route::post('/products/{product}/favorite', [ProductApiController::class, 'favorite']);

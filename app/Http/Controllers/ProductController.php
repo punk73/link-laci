@@ -28,11 +28,6 @@ class ProductController extends Controller
         ]);
     }
 
-    public function create(): Response
-    {
-        return Inertia::render('Products/Create');
-    }
-
     public function store(ProductRequest $request): RedirectResponse
     {
         $data = $request->validated();

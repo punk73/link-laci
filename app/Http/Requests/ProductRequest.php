@@ -93,12 +93,12 @@ class ProductRequest extends FormRequest
         return $clean === '' ? null : (is_numeric($clean) ? (float) $clean : $value);
     }
 
-    private function cleanUrl(mixed $value): mixed
+    public static function cleanUrl(mixed $value): mixed
     {
         return is_string($value) ? (trim($value) === '' ? null : ShopeeLink::clean($value)) : $value;
     }
 
-    private function cleanText(mixed $value): mixed
+    public static function cleanText(mixed $value): mixed
     {
         if (! is_string($value)) {
             return $value;

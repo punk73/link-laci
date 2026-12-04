@@ -68,7 +68,8 @@ sessions and device tokens. Without the right header it answers 404.
 | --- | --- |
 | Device tokens, user resolution | `app/Services/DeviceTokens.php`, `app/Http/Middleware/ResolveDeviceUser.php`, `app/Http/Controllers/AuthController.php` |
 | Per-user isolation | `app/Models/Concerns/BelongsToUser.php`, `app/Policies/ProductPolicy.php` |
-| Shopee URL rules | `app/Support/ShopeeLink.php` |
+| Shopee URL rules, link extraction from messy text | `app/Support/ShopeeLink.php` |
+| Bulk paste: preview, duplicate checks, save | `app/Services/LinkBatch.php`, `app/Http/Controllers/LinkBatchController.php` |
 | Search, tabs, sort | `app/Services/ProductSearch.php` (pg_trgm on Postgres, LIKE fallback on SQLite) |
-| Screens | `resources/js/Pages/` (`Welcome`, `Library`, `Products/Create`, `Products/Show`, `Trash`, `Settings`, `Legal/*`) |
+| Screens | `resources/js/Pages/` (`Welcome`, `Library`, `Products/Paste`, `Products/Show`, `Trash`, `Settings`, `Legal/*`) |
 | Deploy | `Dockerfile`, `docker/`, `render.yaml` |
